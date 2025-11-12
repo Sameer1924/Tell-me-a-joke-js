@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tell Me a Joke</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: white;
+      border-radius: 14px;
+      padding: 30px;
+      max-width: 450px;
+      width: 90%;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    h1 {
+      margin: 0 0 15px;
+      font-size: 1.8rem;
+      color: #1e3a8a;
+    }
+    p {
+      color: #555;
+      font-size: 1rem;
+      margin: 10px 0 20px;
+    }
+    button {
+      padding: 10px 22px;
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    #joke {
+      margin-top: 20px;
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 8px;
+      color: #1e293b;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+    }
+    #joke.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    footer {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tell Me a Joke 🤖</h1>
+    <p>Click below to hear a random dad joke.</p>
+    <button id="jokeBtn">Tell me a joke</button>
+    <div id="joke">Your joke will appear here 😄</div>
+    <footer>Powered by icanhazdadjoke.com</footer>
+  </div>
+
+  <script>
+    const jokeDiv = document.getElementById("joke");
+    const jokeBtn = document.getElementById("jokeBtn");
+
+    async function getJoke() {
+      jokeDiv.textContent = "Loading...";
+      jokeDiv.classList.remove("show");
+      try {
+        const response = await fetch("https://icanhazdadjoke.com/", {
+          headers: { Accept: "application/json" },
+        });
+        const data = await response.json();
+        setTimeout(() => {
+          jokeDiv.textContent = data.joke;
+          jokeDiv.classList.add("show");
+        }, 200);
+      } catch (error) {
+        jokeDiv.textContent = "Oops! Couldn't fetch a joke 😅";
+        jokeDiv.classList.add("show");
+      }
+    }
+
+    jokeBtn.addEventListener("click", getJoke);
+  </script>
+</body>
+</html>
